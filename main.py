@@ -45,7 +45,7 @@ def encode(data):
         return out
 
     # General case: one pass over the bytes, appending precomputed
-    # "letter+count" pieces for the short counts that dominate, then a
+    # "letter+count" pieces for counts under 20, which dominate, then a
     # single join.  Longer counts fall back to formatting, so counts of
     # any size stay exact.
     table = [None] * 123
